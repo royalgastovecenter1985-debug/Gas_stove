@@ -577,6 +577,55 @@ a.contact-list__item:hover { background: var(--bg-soft); }
 .prose { color: #3a3833; }
 .two-col { display: grid; gap: 32px; }
 
+/* ---------- 20b. Interactive 3D viewer ---------- */
+.stove3d {
+    position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; isolation: isolate;
+    border: 1px solid var(--line);
+    background: radial-gradient(120% 90% at 50% 30%, #fff 0%, #f6f4ef 55%, #ebe7dd 100%);
+}
+.stove3d.is-full { border-radius: 0; border: 0; }
+.stove3d__canvas { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .6s var(--ease); }
+.stove3d__canvas canvas { display: block; outline: none; }
+.stove3d[data-state="ready"] .stove3d__canvas { opacity: 1; }
+.stove3d__poster { position: absolute; inset: 6% 8%; width: 84%; height: 88%; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(20,20,20,.14)); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.stove3d[data-state="ready"] .stove3d__poster { opacity: 0; transform: scale(.96); pointer-events: none; }
+.stove3d__loader { position: absolute; left: 50%; bottom: 20px; z-index: 2; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.9); border: 1px solid var(--line); font-size: 13px; font-weight: 500; box-shadow: var(--shadow-sm); }
+.stove3d__loader span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--gold-dark); animation: stove3d-spin .8s linear infinite; }
+@keyframes stove3d-spin { to { transform: rotate(360deg); } }
+.stove3d__note { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; margin: 0; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.9); font-size: 13px; color: var(--muted); text-align: center; }
+.stove3d__hint { position: absolute; top: 14px; left: 50%; z-index: 2; transform: translateX(-50%); margin: 0; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-size: 12px; color: var(--muted); white-space: nowrap; pointer-events: none; }
+.stove3d__hint .show-touch { display: none; }
+@media (hover: none) { .stove3d__hint .hide-touch { display: none; } .stove3d__hint .show-touch { display: inline; } }
+.stove3d__burners { position: absolute; top: 52px; left: 14px; z-index: 2; display: flex; flex-direction: column; gap: 6px; }
+.stove3d__burner { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px 6px 8px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.88); font-size: 13px; font-weight: 600; color: var(--muted); transition: .2s var(--ease); }
+.stove3d__burner:hover { border-color: var(--ink); color: var(--ink); }
+.stove3d__burner.is-on { background: #1d4ed8; border-color: #1d4ed8; color: #fff; box-shadow: 0 0 0 4px rgba(59,130,246,.18); }
+.stove3d__bar { position: absolute; left: 50%; bottom: 14px; z-index: 2; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line); box-shadow: var(--shadow); max-width: calc(100% - 20px); }
+.stove3d__bar button { display: inline-flex; align-items: center; gap: 6px; height: 38px; min-width: 38px; justify-content: center; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; font-size: 13px; font-weight: 600; color: var(--ink); transition: background-color .2s, color .2s; }
+.stove3d__bar button:hover { background: var(--steel); }
+.stove3d__bar button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.stove3d__bar button:not(:has(span)) { padding: 0; }
+.stove3d__bar svg, .stove3d__burner svg { flex-shrink: 0; }
+.stove3d__sep { width: 1px; height: 22px; margin: 0 4px; background: var(--line); }
+@media (max-width: 599.98px) {
+    .stove3d { aspect-ratio: 1 / 1.05; }
+    .stove3d__bar button span { display: none; }
+    .stove3d__bar button { padding: 0; }
+    .stove3d__hint { font-size: 11px; }
+}
+
+.showcase3d { display: grid; gap: 28px; align-items: center; }
+.showcase3d__list { display: grid; gap: 10px; margin: 20px 0 24px; }
+.showcase3d__list li { display: flex; gap: 10px; align-items: flex-start; color: #3a3833; }
+.showcase3d__list svg { flex-shrink: 0; margin-top: 3px; color: var(--gold-dark); }
+.showcase3d__cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.pd-3d { margin-top: 56px; }
+.pd-3d .head__sub { margin-bottom: 20px; }
+@media (min-width: 1024px) {
+    .showcase3d { grid-template-columns: .8fr 1.4fr; gap: 56px; }
+    .pd-3d .stove3d:not(.is-full) { aspect-ratio: 16 / 8; }
+}
+
 /* ---------- 21. About / content ---------- */
 .about-hero { display: grid; gap: 32px; align-items: center; }
 .about-hero__media { border-radius: var(--r-lg); overflow: hidden; }
@@ -792,4 +841,5 @@ a.contact-list__item:hover { background: var(--bg-soft); }
     .js .h-in { opacity: 1; transform: none; animation: none; }
     .hero2__mark path { stroke-dashoffset: 0; animation: none; }
     .ticker__track { animation: none; }
+    .stove3d__loader span { animation: none; }
 }

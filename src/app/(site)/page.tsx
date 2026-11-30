@@ -5,6 +5,8 @@ import { Icon, Stars } from '@/components/Icon';
 import { Picture } from '@/components/Picture';
 import { InquiryForm } from '@/components/site/InquiryForm';
 import { ProductCard } from '@/components/site/ProductCard';
+import { Stove3D } from '@/components/site/Stove3D';
+import { STOVE_3D_POSTER } from '@/lib/stove3d';
 import {
   catalogCounts, getCategories, getCertificates, getProductBySlug, getReels, getTestimonials, searchProducts, type Product,
 } from '@/lib/data';
@@ -122,6 +124,29 @@ export default async function HomePage() {
           <div className="usp__item"><Icon name="ruler" size={22} /><span><strong>Made to measure</strong>Your size, your layout</span></div>
           <div className="usp__item"><Icon name="truck" size={22} /><span><strong>Delivery &amp; install</strong>Across Gujarat</span></div>
           <div className="usp__item"><Icon name="support" size={22} /><span><strong>After-sales service</strong>Spares &amp; repairs</span></div>
+        </div>
+      </section>
+
+      {/* 3D SHOWCASE */}
+      <section className="section">
+        <div className="container showcase3d">
+          <div>
+            <p className="kicker reveal">Interactive 3D</p>
+            <h2 className="head__title reveal">Turn it around before you buy it</h2>
+            <p className="head__sub reveal">Our 3 burner cooking range — 72 × 24 × 30 inches — in full 3D. Drag to look at every side, light the burners and pull out the drip trays.</p>
+            <ul className="showcase3d__list reveal">
+              <li><Icon name="check" size={18} /> Heavy cast-iron grates with brass pilot burners</li>
+              <li><Icon name="check" size={18} /> Slide-out drip tray under every burner</li>
+              <li><Icon name="check" size={18} /> Stainless-steel body, backsplash and bottom rack</li>
+            </ul>
+            <div className="showcase3d__cta reveal">
+              {heroBest && <Link href={`/product/${heroBest.slug}`} className="btn btn--dark">View product <Icon name="arrow" size={18} /></Link>}
+              <button type="button" className="btn btn--outline" data-quick-inquiry data-product={heroBest?.name ?? '3 Burner Cooking Range'}>Get a quote</button>
+            </div>
+          </div>
+          <div className="reveal">
+            <Stove3D poster={STOVE_3D_POSTER} title={heroBest?.name ?? '3 burner cooking range'} />
+          </div>
         </div>
       </section>
 

@@ -6,6 +6,8 @@ import { Picture } from '@/components/Picture';
 import { JsonLd } from '@/components/site/JsonLd';
 import { ProductCard } from '@/components/site/ProductCard';
 import { Paragraphs } from '@/components/site/RichText';
+import { Stove3D } from '@/components/site/Stove3D';
+import { STOVE_3D_POSTER, hasStove3D } from '@/lib/stove3d';
 import { getProductBySlug, productSize, searchProducts } from '@/lib/data';
 import { excerpt, imgSrc, telLink, waLink, waNumber, waProductMessage } from '@/lib/format';
 import { webpOf } from '@/lib/picture';
@@ -110,6 +112,14 @@ export default async function ProductPage({ params }: Props) {
               </ul>
             </div>
           </div>
+
+          {hasStove3D(product.slug) && (
+            <div className="pd-3d">
+              <h2 className="head__title reveal">See it in 3D</h2>
+              <p className="head__sub reveal">Drag to rotate, tap a knob to light a burner, tap a tray to slide it out.</p>
+              <div className="reveal"><Stove3D poster={STOVE_3D_POSTER} title={product.name} /></div>
+            </div>
+          )}
 
           <div className="pd-info">
             <div className="reveal">
