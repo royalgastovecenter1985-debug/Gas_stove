@@ -3,6 +3,8 @@ import { SITE_ORIGIN } from '@/lib/seo';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
+  // Google Search Console ownership (HTML tag method). Keep it: removing it un-verifies the site.
+  verification: { google: 'jpKdeHOcC4lwxOzDpN4HULcYl0aJ2GoZLvoDDAHBJkk' },
 };
 
 /**
