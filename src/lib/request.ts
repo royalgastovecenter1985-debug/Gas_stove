@@ -12,8 +12,3 @@ export async function userAgent(): Promise<string> {
   return ((await headers()).get('user-agent') || '').slice(0, 255);
 }
 
-/** Absolute site URL for canonical / Open Graph / sitemap links. */
-export function siteUrl(path = ''): string {
-  const base = (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
-  return base + '/' + path.replace(/^\/+/, '');
-}

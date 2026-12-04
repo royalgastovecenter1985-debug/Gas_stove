@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { Icon, Stars } from '@/components/Icon';
@@ -17,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const counts = await catalogCounts();
   return {
     description: `Royal Gas Stove Center, Kalupur, Ahmedabad — home of the SOLID™ brand. ${counts.products}+ commercial kitchen products: cooking ranges, dom burners, puffer & dhosa bhattis, SS tables, sinks, ovens, Ben Marie and shawarma machines.`,
-    alternates: { canonical: '/' },
+    ...(await pageSeo('/')),
   };
 }
 

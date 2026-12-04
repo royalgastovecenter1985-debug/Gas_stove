@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { SITE_ORIGIN } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.APP_URL || 'http://localhost:3000'),
+  metadataBase: new URL(SITE_ORIGIN),
 };
 
 /**

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
 import { InquiryForm } from '@/components/site/InquiryForm';
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: 'Contact Us',
     description: `Contact ${s.site_name}, Kalupur Tower Road, Ahmedabad. Call ${phones(s).join(', ')} or WhatsApp for quotes on commercial kitchen equipment.`,
-    alternates: { canonical: '/contact' },
+    ...(await pageSeo('/contact')),
   };
 }
 

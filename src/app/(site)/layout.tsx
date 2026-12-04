@@ -9,7 +9,7 @@ import { SiteEffects } from '@/components/site/SiteEffects';
 import { catalogCounts, getCategories } from '@/lib/data';
 import { imgSrc, waNumber } from '@/lib/format';
 import { pictureData } from '@/lib/picture';
-import { siteUrl } from '@/lib/request';
+import { siteUrl } from '@/lib/seo';
 import { getSettings, phones, socialLinks } from '@/lib/settings';
 
 // Pages read the database on every request, so admin changes show immediately.
@@ -48,7 +48,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     name,
     description: 'Wholesale trader, supplier, distributor and service provider of commercial kitchen equipment. Home of the SOLID brand.',
     url: siteUrl(),
-    logo: siteUrl(s.logo),
+    logo: siteUrl(imgSrc(s.logo)),
     image: siteUrl('assets/img/og-image.jpg'),
     telephone: nums[0] ?? '',
     email: s.email || undefined,

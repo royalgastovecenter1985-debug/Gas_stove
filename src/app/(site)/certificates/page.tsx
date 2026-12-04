@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import Link from 'next/link';
 import { Picture } from '@/components/Picture';
 import { getCertificates } from '@/lib/data';
 import { imgSrc } from '@/lib/format';
 
-export const metadata: Metadata = {
-  title: 'Certificates & Registrations',
-  description: 'Registrations of Royal Gas Stove Center, Ahmedabad, including the SOLID™ trade mark registered with the Trade Marks Registry, Government of India.',
-  alternates: { canonical: '/certificates' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: 'Certificates & Registrations',
+    description: 'Registrations of Royal Gas Stove Center, Ahmedabad, including the SOLID™ trade mark registered with the Trade Marks Registry, Government of India.',
+    ...(await pageSeo('/certificates')),
+  };
+}
 
 export default async function CertificatesPage() {
   const certificates = await getCertificates();

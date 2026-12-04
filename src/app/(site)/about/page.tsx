@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
 import { Picture } from '@/components/Picture';
@@ -12,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: 'About Us',
     description: a.pageIntro || 'About Royal Gas Stove Center — supplying, fabricating and servicing commercial kitchen equipment under its registered SOLID™ brand.',
-    alternates: { canonical: '/about' },
+    ...(await pageSeo('/about')),
   };
 }
 

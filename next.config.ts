@@ -24,6 +24,21 @@ const nextConfig: NextConfig = {
     // Admin forms upload several product photos / a reel video in one request.
     serverActions: { bodySizeLimit: '60mb' },
   },
+  async redirects() {
+    // Production deployments also answer on *.vercel.app addresses; send those to the real domain
+    // with a 308 so Google consolidates on www.royalgasstovecenter.com. Preview deployments
+    // (VERCEL_ENV=preview) keep their own URLs; Vercel already marks those noindex.
+    // royalgasstovecenter.com → www is a 308 set in Vercel's domain settings, not here.
+    if (process.env.VERCEL_ENV !== 'production') return [];
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '.+\\.vercel\\.app' }],
+        destination: 'https://www.royalgasstovecenter.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

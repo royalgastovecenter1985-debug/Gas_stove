@@ -6,8 +6,8 @@ import { JsonLd } from '@/components/site/JsonLd';
 import { ProductCard } from '@/components/site/ProductCard';
 import { ProductsShell } from '@/components/site/ProductsShell';
 import { catalogCounts, getCategories, getCategoryBySlug, searchProducts } from '@/lib/data';
-import { excerpt, waLink, waNumber } from '@/lib/format';
-import { siteUrl } from '@/lib/request';
+import { excerpt, imgSrc, waLink, waNumber } from '@/lib/format';
+import { pageSeo, siteUrl } from '@/lib/seo';
 import { getSettings } from '@/lib/settings';
 
 const DEFAULT_SUB = 'Commercial kitchen equipment — supplied wholesale and fabricated to order.';
@@ -24,8 +24,7 @@ export async function productsMetadata(slug: string | null, q: string): Promise<
     return {
       title: `${c.name} — Wholesale Supplier in Ahmedabad`,
       description: excerpt(`${c.tagline}. ${c.description}`, 158),
-      alternates: { canonical: `/products/${c.slug}` },
-      openGraph: c.image ? { images: ['/' + c.image] } : undefined,
+      ...(await pageSeo(`/products/${c.slug}`, c.image ? [imgSrc(c.image)] : undefined)),
       robots,
     };
   }
@@ -33,7 +32,7 @@ export async function productsMetadata(slug: string | null, q: string): Promise<
   return {
     title: 'Commercial Kitchen Equipment',
     description: `Browse ${total} commercial kitchen products from Royal Gas Stove Center, Ahmedabad: cooking ranges, dom burners, puffer & dhosa bhattis, SS tables, sinks, trolleys, grillers, ovens, Ben Marie and shawarma machines.`,
-    alternates: { canonical: '/products' },
+    ...(await pageSeo('/products')),
     robots,
   };
 }

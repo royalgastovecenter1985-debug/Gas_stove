@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getCategories, searchProducts } from '@/lib/data';
-import { siteUrl } from '@/lib/request';
+import { siteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 

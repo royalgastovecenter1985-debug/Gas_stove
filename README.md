@@ -88,7 +88,7 @@ Build on the same OS type as the server (for example, build on Linux for a Linux
 
 | Variable | Example | Notes |
 |---|---|---|
-| `APP_URL` | `https://www.yourdomain.com` | Used for canonical/OG links and the sitemap |
+| `APP_URL` | `https://www.royalgasstovecenter.com` | Canonical/OG links, JSON-LD, robots.txt and the sitemap. Optional in production (defaults to `https://www.royalgasstovecenter.com`, see `src/lib/seo.ts`); a `*.vercel.app` value is ignored |
 | `DATABASE_URL` | `postgresql://…neon.tech/neondb?sslmode=verify-full` | Neon (pooled) connection string |
 | `SESSION_SECRET` | 64 random hex chars | **Required** for admin login |
 | `UPLOAD_DIR` | `/home/user/rgs-uploads` | **Put it outside the deploy folder** so redeploying never deletes uploaded photos |

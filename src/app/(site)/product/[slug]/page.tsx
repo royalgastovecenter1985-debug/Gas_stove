@@ -11,7 +11,7 @@ import { STOVE_3D_POSTER, hasStove3D } from '@/lib/stove3d';
 import { getProductBySlug, productSize, searchProducts } from '@/lib/data';
 import { excerpt, imgSrc, telLink, waLink, waNumber, waProductMessage } from '@/lib/format';
 import { webpOf } from '@/lib/picture';
-import { siteUrl } from '@/lib/request';
+import { pageSeo, siteUrl } from '@/lib/seo';
 import { getSettings, phones } from '@/lib/settings';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,8 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${p.name} — ${p.category_name}`,
     description: excerpt(`${p.short_description ?? ''} ${p.description ?? ''}`, 158),
-    alternates: { canonical: `/product/${p.slug}` },
-    openGraph: { type: 'website', images: [imgSrc(p.images[0] ?? 'assets/img/og-image.jpg')] },
+    ...(await pageSeo(`/product/${p.slug}`, p.images[0] ? [imgSrc(p.images[0])] : undefined)),
   };
 }
 
@@ -48,7 +47,7 @@ export default async function ProductPage({ params }: Props) {
       '@type': 'Product',
       name: product.name,
       description: excerpt(product.description, 300),
-      image: images.map((i) => siteUrl(i)),
+      image: images.map((i) => siteUrl(imgSrc(i))),
       category: product.category_name,
       brand: { '@type': 'Brand', name: s.site_name },
       additionalProperty: Object.entries(product.specs).map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
